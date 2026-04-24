@@ -1,0 +1,46 @@
+{
+    "base_shop_items": [
+        {
+            "item_id": "water",
+            "buy_price": 10,
+            "stock": 10
+        },
+        {
+            "item_id": "fire_crystal",
+            "buy_price": 15,
+            "stock": 8
+        },
+        {
+            "item_id": "earth_stone",
+            "buy_price": 12,
+            "stock": 8
+        },
+        {
+            "item_id": "wind_essence",
+            "buy_price": 14,
+            "stock": 8
+        },
+        {
+            "item_id": "light_particle",
+            "buy_price": 25,
+            "stock": 5
+        },
+        {
+            "item_id": "dark_fragment",
+            "buy_price": 30,
+            "stock": 5
+        },
+        {
+            "item_id": "plant_herb",
+            "buy_price": 8,
+            "stock": 12
+        },
+        {
+            "item_id": "gold_dust",
+            "buy_price": 50,
+            "stock": 3
+        }
+    ],
+    "daily_refresh_count": 3,
+    "shop_slots": 6
+}

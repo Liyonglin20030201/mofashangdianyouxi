@@ -1,0 +1,183 @@
+{
+    "recipes": [
+        {
+            "id": "recipe_fire_water",
+            "name": "水火精华合成",
+            "output": "fire_water",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "water", "count": 2},
+                {"item_id": "fire_crystal", "count": 2}
+            ],
+            "is_hidden": false,
+            "reward_gold": 0
+        },
+        {
+            "id": "recipe_earth_wind",
+            "name": "地风结晶合成",
+            "output": "earth_wind",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "earth_stone", "count": 2},
+                {"item_id": "wind_essence", "count": 2}
+            ],
+            "is_hidden": false,
+            "reward_gold": 0
+        },
+        {
+            "id": "recipe_basic_potion",
+            "name": "基础药水合成",
+            "output": "basic_potion",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "water", "count": 3},
+                {"item_id": "plant_herb", "count": 2}
+            ],
+            "is_hidden": false,
+            "reward_gold": 10
+        },
+        {
+            "id": "recipe_fire_potion",
+            "name": "火焰药水合成",
+            "output": "fire_potion",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "fire_water", "count": 2},
+                {"item_id": "plant_herb", "count": 3}
+            ],
+            "is_hidden": false,
+            "reward_gold": 25
+        },
+        {
+            "id": "recipe_wind_potion",
+            "name": "疾风药水合成",
+            "output": "wind_potion",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "earth_wind", "count": 2},
+                {"item_id": "plant_herb", "count": 3}
+            ],
+            "is_hidden": false,
+            "reward_gold": 25
+        },
+        {
+            "id": "recipe_magic_book",
+            "name": "魔法典籍合成",
+            "output": "magic_book",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "light_particle", "count": 3},
+                {"item_id": "plant_herb", "count": 2}
+            ],
+            "is_hidden": false,
+            "reward_gold": 15
+        },
+        {
+            "id": "recipe_light_dark",
+            "name": "光暗融合合成",
+            "output": "light_dark",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "light_particle", "count": 3},
+                {"item_id": "dark_fragment", "count": 3}
+            ],
+            "is_hidden": true,
+            "reward_gold": 50
+        },
+        {
+            "id": "recipe_holy_water",
+            "name": "神圣之水合成",
+            "output": "holy_water",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "light_particle", "count": 5},
+                {"item_id": "water", "count": 5}
+            ],
+            "is_hidden": true,
+            "reward_gold": 80
+        },
+        {
+            "id": "recipe_chaos_essence",
+            "name": "混沌精华合成",
+            "output": "chaos_essence",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "fire_water", "count": 2},
+                {"item_id": "earth_wind", "count": 2},
+                {"item_id": "light_dark", "count": 1}
+            ],
+            "is_hidden": true,
+            "reward_gold": 100
+        },
+        {
+            "id": "recipe_master_potion",
+            "name": "大师药水合成",
+            "output": "master_potion",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "fire_potion", "count": 1},
+                {"item_id": "wind_potion", "count": 1},
+                {"item_id": "light_particle", "count": 3}
+            ],
+            "is_hidden": true,
+            "reward_gold": 150
+        },
+        {
+            "id": "recipe_elemental_crystal",
+            "name": "元素水晶合成",
+            "output": "elemental_crystal",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "fire_crystal", "count": 3},
+                {"item_id": "water", "count": 3},
+                {"item_id": "earth_stone", "count": 3},
+                {"item_id": "wind_essence", "count": 3}
+            ],
+            "is_hidden": true,
+            "reward_gold": 200
+        },
+        {
+            "id": "recipe_energy_gem",
+            "name": "能量宝石合成",
+            "output": "energy_gem",
+            "output_count": 1,
+            "inputs": [
+                {"item_id": "gold_dust", "count": 5},
+                {"item_id": "light_particle", "count": 3}
+            ],
+            "is_hidden": true,
+            "reward_gold": 60
+        }
+    ],
+    "unlock_conditions": {
+        "recipe_light_dark": {
+            "type": "unlock_after_recipes",
+            "required_recipes": ["recipe_magic_book"],
+            "synthesis_count": 1
+        },
+        "recipe_holy_water": {
+            "type": "unlock_after_recipes",
+            "required_recipes": ["recipe_light_dark"],
+            "synthesis_count": 1
+        },
+        "recipe_chaos_essence": {
+            "type": "unlock_after_recipes",
+            "required_recipes": ["recipe_light_dark", "recipe_fire_water", "recipe_earth_wind"],
+            "synthesis_count": 1
+        },
+        "recipe_master_potion": {
+            "type": "unlock_after_recipes",
+            "required_recipes": ["recipe_fire_potion", "recipe_wind_potion"],
+            "synthesis_count": 1
+        },
+        "recipe_elemental_crystal": {
+            "type": "unlock_after_synthesis",
+            "total_synthesis_count": 20
+        },
+        "recipe_energy_gem": {
+            "type": "unlock_after_recipes",
+            "required_recipes": ["recipe_magic_book"],
+            "synthesis_count": 5
+        }
+    }
+}
