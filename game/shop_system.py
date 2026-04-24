@@ -100,7 +100,7 @@ class ShopSystem:
             selected_items = [ShopItem(
                 item_id=item.item_id,
                 buy_price=item.buy_price,
-                stock=item.stock,
+                stock=item.max_stock,
                 max_stock=item.max_stock
             ) for item in available_items]
         else:
@@ -108,7 +108,7 @@ class ShopSystem:
             selected_items = [ShopItem(
                 item_id=item.item_id,
                 buy_price=item.buy_price,
-                stock=item.stock,
+                stock=item.max_stock,
                 max_stock=item.max_stock
             ) for item in selected]
         

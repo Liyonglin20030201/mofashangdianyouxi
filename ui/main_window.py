@@ -72,6 +72,7 @@ class MainWindow:
         self.synthesis_engine = SynthesisEngine(recipes_path, self.item_manager)
         
         self.event_system = EventSystem()
+        self.event_system.set_tk_root(self.root)
         
         self.data_storage = DataStorage(save_path, self.event_system)
         
@@ -803,7 +804,7 @@ class MainWindow:
             self.update_timer.cancel()
         
         if self.stamina_system:
-            self.stamina_system.stop_recovery_timer()
+            self.stamina_system.stop()
         
         self.game_board.save_state()
         self.root.destroy()

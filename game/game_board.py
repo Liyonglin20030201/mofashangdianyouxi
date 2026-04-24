@@ -218,6 +218,15 @@ class GameBoard:
             )
             return False, fail_result
         
+        output_item_id = preview_result.output_item_id
+        
+        if not self.has_empty_slot():
+            fail_result = SynthesisResult(
+                status=SynthesisStatus.FAILURE_INSUFFICIENT_MATERIALS,
+                message="物品网格已满，无法放置合成结果"
+            )
+            return False, fail_result
+        
         if not self.stamina_system.consume_stamina_for_synthesis():
             fail_result = SynthesisResult(
                 status=SynthesisStatus.FAILURE_INSUFFICIENT_MATERIALS,
@@ -229,7 +238,6 @@ class GameBoard:
             if item_id:
                 self.synthesis_slots_data[slot_idx] = None
         
-        output_item_id = preview_result.output_item_id
         success, position = self.add_item_to_grid(output_item_id)
         
         if preview_result.reward_gold > 0:

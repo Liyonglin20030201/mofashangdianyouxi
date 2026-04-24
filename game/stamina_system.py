@@ -32,6 +32,9 @@ class StaminaSystem:
         if self._recovery_thread and self._recovery_thread.is_alive():
             self._recovery_thread.join(timeout=2)
     
+    def stop(self) -> None:
+        self.stop_recovery_timer()
+    
     def _recovery_loop(self) -> None:
         while not self._stop_event.is_set():
             time.sleep(60)

@@ -74,9 +74,10 @@ class Recipe:
     
     def matches_materials(self, materials: Counter) -> bool:
         recipe_counts = self.get_input_counts()
-        if len(recipe_counts) != len(materials):
-            return False
-        return recipe_counts == materials
+        for item_id, needed in recipe_counts.items():
+            if materials.get(item_id, 0) < needed:
+                return False
+        return True
     
     def get_total_materials_needed(self) -> int:
         return sum(count for _, count in self.inputs)

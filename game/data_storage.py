@@ -33,6 +33,10 @@ class EventSystem:
     def __init__(self):
         self._listeners: Dict[GameEventType, List[Callable[[GameEvent], None]]] = {}
         self._lock = threading.Lock()
+        self._tk_root = None
+
+    def set_tk_root(self, root):
+        self._tk_root = root
 
     def subscribe(self, event_type: GameEventType, callback: Callable[[GameEvent], None]) -> None:
         with self._lock:
@@ -57,9 +61,18 @@ class EventSystem:
         
         for callback in listeners:
             try:
-                callback(event)
+                if self._tk_root:
+                    self._tk_root.after_idle(self._safe_callback, callback, event)
+                else:
+                    callback(event)
             except Exception as e:
-                print(f"事件监听器执行错误: {e}")
+                print(f"事件监听器调度错误: {e}")
+    
+    def _safe_callback(self, callback, event):
+        try:
+            callback(event)
+        except Exception as e:
+            print(f"事件监听器执行错误: {e}")
 
     def clear_all_listeners(self) -> None:
         with self._lock:
