@@ -1,0 +1,204 @@
+{
+    "items": [
+        {
+            "id": "water",
+            "name": "清水",
+            "type": "material",
+            "rarity": "common",
+            "synthesis_cost": 1,
+            "sell_price": 5,
+            "icon": "💧"
+        },
+        {
+            "id": "fire_crystal",
+            "name": "火晶石",
+            "type": "material",
+            "rarity": "common",
+            "synthesis_cost": 1,
+            "sell_price": 8,
+            "icon": "🔴"
+        },
+        {
+            "id": "earth_stone",
+            "name": "土元素",
+            "type": "material",
+            "rarity": "common",
+            "synthesis_cost": 1,
+            "sell_price": 6,
+            "icon": "🟤"
+        },
+        {
+            "id": "wind_essence",
+            "name": "风之精华",
+            "type": "material",
+            "rarity": "common",
+            "synthesis_cost": 1,
+            "sell_price": 7,
+            "icon": "🌬️"
+        },
+        {
+            "id": "light_particle",
+            "name": "光粒子",
+            "type": "material",
+            "rarity": "uncommon",
+            "synthesis_cost": 1,
+            "sell_price": 12,
+            "icon": "✨"
+        },
+        {
+            "id": "dark_fragment",
+            "name": "暗碎片",
+            "type": "material",
+            "rarity": "uncommon",
+            "synthesis_cost": 1,
+            "sell_price": 15,
+            "icon": "🌑"
+        },
+        {
+            "id": "plant_herb",
+            "name": "魔法草药",
+            "type": "material",
+            "rarity": "common",
+            "synthesis_cost": 1,
+            "sell_price": 4,
+            "icon": "🌿"
+        },
+        {
+            "id": "gold_dust",
+            "name": "金粉尘",
+            "type": "material",
+            "rarity": "rare",
+            "synthesis_cost": 1,
+            "sell_price": 25,
+            "icon": "💫"
+        },
+        {
+            "id": "fire_water",
+            "name": "水火精华",
+            "type": "compound",
+            "rarity": "uncommon",
+            "synthesis_cost": 1,
+            "sell_price": 30,
+            "icon": "💠",
+            "is_hidden": false
+        },
+        {
+            "id": "earth_wind",
+            "name": "地风结晶",
+            "type": "compound",
+            "rarity": "uncommon",
+            "synthesis_cost": 1,
+            "sell_price": 28,
+            "icon": "💎",
+            "is_hidden": false
+        },
+        {
+            "id": "light_dark",
+            "name": "光暗融合",
+            "type": "compound",
+            "rarity": "rare",
+            "synthesis_cost": 1,
+            "sell_price": 50,
+            "icon": "⚫",
+            "is_hidden": true
+        },
+        {
+            "id": "basic_potion",
+            "name": "基础药水",
+            "type": "potion",
+            "rarity": "uncommon",
+            "synthesis_cost": 1,
+            "sell_price": 20,
+            "icon": "🧪",
+            "is_hidden": false
+        },
+        {
+            "id": "fire_potion",
+            "name": "火焰药水",
+            "type": "potion",
+            "rarity": "rare",
+            "synthesis_cost": 1,
+            "sell_price": 40,
+            "icon": "🔥",
+            "is_hidden": false
+        },
+        {
+            "id": "wind_potion",
+            "name": "疾风药水",
+            "type": "potion",
+            "rarity": "rare",
+            "synthesis_cost": 1,
+            "sell_price": 45,
+            "icon": "🌪️",
+            "is_hidden": false
+        },
+        {
+            "id": "holy_water",
+            "name": "神圣之水",
+            "type": "special",
+            "rarity": "epic",
+            "synthesis_cost": 1,
+            "sell_price": 100,
+            "icon": "💧",
+            "is_hidden": true
+        },
+        {
+            "id": "chaos_essence",
+            "name": "混沌精华",
+            "type": "special",
+            "rarity": "epic",
+            "synthesis_cost": 1,
+            "sell_price": 120,
+            "icon": "🌀",
+            "is_hidden": true
+        },
+        {
+            "id": "master_potion",
+            "name": "大师药水",
+            "type": "potion",
+            "rarity": "legendary",
+            "synthesis_cost": 1,
+            "sell_price": 200,
+            "icon": "⚗️",
+            "is_hidden": true
+        },
+        {
+            "id": "elemental_crystal",
+            "name": "元素水晶",
+            "type": "special",
+            "rarity": "legendary",
+            "synthesis_cost": 1,
+            "sell_price": 250,
+            "icon": "💎",
+            "is_hidden": true
+        },
+        {
+            "id": "magic_book",
+            "name": "魔法典籍",
+            "type": "special",
+            "rarity": "rare",
+            "synthesis_cost": 1,
+            "sell_price": 60,
+            "icon": "📖",
+            "is_hidden": false
+        },
+        {
+            "id": "energy_gem",
+            "name": "能量宝石",
+            "type": "compound",
+            "rarity": "epic",
+            "synthesis_cost": 1,
+            "sell_price": 80,
+            "icon": "💎",
+            "is_hidden": true
+        }
+    ],
+    "rarity_order": ["common", "uncommon", "rare", "epic", "legendary"],
+    "rarity_colors": {
+        "common": "#808080",
+        "uncommon": "#1E90FF",
+        "rare": "#9932CC",
+        "epic": "#FF8C00",
+        "legendary": "#FFD700"
+    }
+}
