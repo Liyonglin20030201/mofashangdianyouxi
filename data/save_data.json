@@ -1,0 +1,90 @@
+{
+  "stamina": 100,
+  "max_stamina": 100,
+  "gold": 40,
+  "unlocked_recipes": [
+    "recipe_fire_water",
+    "recipe_earth_wind",
+    "recipe_basic_potion",
+    "recipe_fire_potion",
+    "recipe_wind_potion",
+    "recipe_magic_book"
+  ],
+  "grid": [
+    [
+      null,
+      "fire_crystal",
+      "earth_stone",
+      "wind_essence",
+      "plant_herb",
+      "water"
+    ],
+    [
+      "fire_crystal",
+      "earth_stone",
+      null,
+      "plant_herb",
+      "water",
+      "fire_crystal"
+    ],
+    [
+      "earth_stone",
+      "wind_essence",
+      "plant_herb",
+      "water",
+      "fire_crystal",
+      "earth_stone"
+    ],
+    [
+      "wind_essence",
+      "plant_herb",
+      "water",
+      null,
+      null,
+      null
+    ]
+  ],
+  "total_synthesis_count": 0,
+  "recipe_synthesis_counts": {},
+  "last_stamina_recovery_time": "2026-04-24T09:57:25.218152",
+  "last_shop_refresh_time": "2026-04-24T09:57:26.159693",
+  "current_shop_items": [
+    {
+      "item_id": "water",
+      "buy_price": 10,
+      "stock": 9,
+      "max_stock": 10
+    },
+    {
+      "item_id": "plant_herb",
+      "buy_price": 8,
+      "stock": 12,
+      "max_stock": 12
+    },
+    {
+      "item_id": "fire_crystal",
+      "buy_price": 15,
+      "stock": 8,
+      "max_stock": 8
+    },
+    {
+      "item_id": "wind_essence",
+      "buy_price": 14,
+      "stock": 8,
+      "max_stock": 8
+    },
+    {
+      "item_id": "earth_stone",
+      "buy_price": 12,
+      "stock": 8,
+      "max_stock": 8
+    },
+    {
+      "item_id": "gold_dust",
+      "buy_price": 50,
+      "stock": 3,
+      "max_stock": 3
+    }
+  ],
+  "recently_unlocked_recipes": []
+}

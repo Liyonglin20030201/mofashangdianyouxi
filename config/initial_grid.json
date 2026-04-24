@@ -1,0 +1,8 @@
+{
+    "grid": [
+        ["water", "fire_crystal", "earth_stone", "wind_essence", "plant_herb", "water"],
+        ["fire_crystal", "earth_stone", "wind_essence", "plant_herb", "water", "fire_crystal"],
+        ["earth_stone", "wind_essence", "plant_herb", "water", "fire_crystal", "earth_stone"],
+        ["wind_essence", "plant_herb", "water", "fire_crystal", "earth_stone", null]
+    ]
+}

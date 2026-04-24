@@ -1,0 +1,12 @@
+{
+    "initial_stamina": 100,
+    "max_stamina": 100,
+    "stamina_recovery_minutes": 5,
+    "stamina_recovery_amount": 1,
+    "synthesis_stamina_cost": 1,
+    "initial_gold": 50,
+    "grid_rows": 4,
+    "grid_columns": 6,
+    "synthesis_slots": 5,
+    "max_recent_recipes": 3
+}
