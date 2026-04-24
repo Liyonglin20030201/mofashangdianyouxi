@@ -150,8 +150,19 @@ class RecipePanelWidget:
         if hasattr(self, 'empty_label') and self.empty_label:
             self.empty_label.destroy()
         
+        seen_recipe_ids = set()
+        unique_recipes = []
+        
+        for recipe_data in recipes:
+            recipe_id = recipe_data.get("recipe_id", "")
+            if recipe_id and recipe_id not in seen_recipe_ids:
+                seen_recipe_ids.add(recipe_id)
+                unique_recipes.append(recipe_data)
+                if len(unique_recipes) >= self.max_recipes:
+                    break
+        
         self.recipes = []
-        for recipe_data in recipes[:self.max_recipes]:
+        for recipe_data in unique_recipes:
             recipe = RecipeDisplay(
                 recipe_id=recipe_data.get("recipe_id", ""),
                 recipe_name=recipe_data.get("recipe_name", "未知配方"),
@@ -181,7 +192,12 @@ class RecipePanelWidget:
                 "inputs": widget["recipe"].inputs
             })
         
-        current_recipes.insert(0, recipe_data)
+        new_recipe_id = recipe_data.get("recipe_id", "")
+        existing_ids = [r.get("recipe_id", "") for r in current_recipes]
+        
+        if new_recipe_id and new_recipe_id not in existing_ids:
+            current_recipes.insert(0, recipe_data)
+        
         self.update_recipes(current_recipes)
     
     def get_widget(self) -> tk.LabelFrame:

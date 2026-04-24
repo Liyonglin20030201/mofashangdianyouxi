@@ -135,8 +135,10 @@ class MainWindow:
     def _create_ui(self):
         self._create_menu()
         
+        self._create_top_status_bar()
+        
         main_paned = ttk.PanedWindow(self.root, orient=tk.HORIZONTAL)
-        main_paned.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        main_paned.pack(fill=tk.BOTH, expand=True, padx=10, pady=(0, 10))
         
         left_frame = tk.Frame(main_paned)
         main_paned.add(left_frame, weight=3)
@@ -150,6 +152,177 @@ class MainWindow:
         self._create_status_bar()
         
         self._refresh_all_ui()
+    
+    def _create_top_status_bar(self):
+        user_data = self.data_storage.get_user_data()
+        if not user_data:
+            return
+        
+        self.top_status_frame = tk.Frame(self.root, bg="#2C3E50", height=50)
+        self.top_status_frame.pack(fill=tk.X, side=tk.TOP, padx=0, pady=0)
+        self.top_status_frame.pack_propagate(False)
+        
+        inner_frame = tk.Frame(self.top_status_frame, bg="#2C3E50")
+        inner_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=8)
+        
+        self._create_top_stamina_section(inner_frame, user_data)
+        self._create_top_separator(inner_frame)
+        self._create_top_gold_section(inner_frame, user_data)
+        self._create_top_separator(inner_frame)
+        self._create_top_catalog_section(inner_frame, user_data)
+        self._create_top_separator(inner_frame)
+        self._create_top_title_section(inner_frame)
+    
+    def _create_top_stamina_section(self, parent, user_data):
+        self.top_stamina_frame = tk.Frame(parent, bg="#2C3E50")
+        self.top_stamina_frame.pack(side=tk.LEFT, padx=15)
+        
+        icon_label = tk.Label(
+            self.top_stamina_frame,
+            text="⚡",
+            font=("Arial", 20),
+            bg="#2C3E50",
+            fg="#F1C40F"
+        )
+        icon_label.pack(side=tk.LEFT, padx=(0, 8))
+        
+        text_frame = tk.Frame(self.top_stamina_frame, bg="#2C3E50")
+        text_frame.pack(side=tk.LEFT)
+        
+        title_label = tk.Label(
+            text_frame,
+            text="体力",
+            font=("Arial", 10),
+            bg="#2C3E50",
+            fg="#BDC3C7"
+        )
+        title_label.pack(anchor=tk.W)
+        
+        self.top_stamina_value = tk.Label(
+            text_frame,
+            text=f"{user_data.stamina}/{user_data.max_stamina}",
+            font=("Arial", 14, "bold"),
+            bg="#2C3E50",
+            fg="#2ECC71"
+        )
+        self.top_stamina_value.pack(anchor=tk.W)
+        
+        bar_frame = tk.Frame(self.top_stamina_frame, bg="#34495E", width=120, height=12)
+        bar_frame.pack(side=tk.LEFT, padx=12)
+        bar_frame.pack_propagate(False)
+        
+        percentage = user_data.stamina / user_data.max_stamina
+        bar_color = "#2ECC71" if percentage >= 0.6 else "#F39C12" if percentage >= 0.3 else "#E74C3C"
+        
+        self.top_stamina_bar = tk.Frame(
+            bar_frame,
+            bg=bar_color,
+            width=120 * percentage
+        )
+        self.top_stamina_bar.pack(side=tk.LEFT, fill=tk.Y)
+        
+        self.top_stamina_recovery = tk.Label(
+            self.top_stamina_frame,
+            text="",
+            font=("Arial", 9),
+            bg="#2C3E50",
+            fg="#95A5A6"
+        )
+        self.top_stamina_recovery.pack(side=tk.LEFT, padx=5)
+    
+    def _create_top_gold_section(self, parent, user_data):
+        self.top_gold_frame = tk.Frame(parent, bg="#2C3E50")
+        self.top_gold_frame.pack(side=tk.LEFT, padx=15)
+        
+        icon_label = tk.Label(
+            self.top_gold_frame,
+            text="💰",
+            font=("Arial", 20),
+            bg="#2C3E50"
+        )
+        icon_label.pack(side=tk.LEFT, padx=(0, 8))
+        
+        text_frame = tk.Frame(self.top_gold_frame, bg="#2C3E50")
+        text_frame.pack(side=tk.LEFT)
+        
+        title_label = tk.Label(
+            text_frame,
+            text="金币",
+            font=("Arial", 10),
+            bg="#2C3E50",
+            fg="#BDC3C7"
+        )
+        title_label.pack(anchor=tk.W)
+        
+        self.top_gold_value = tk.Label(
+            text_frame,
+            text=f"{user_data.gold}",
+            font=("Arial", 14, "bold"),
+            bg="#2C3E50",
+            fg="#F1C40F"
+        )
+        self.top_gold_value.pack(anchor=tk.W)
+    
+    def _create_top_catalog_section(self, parent, user_data):
+        catalog_info = self.recipe_unlocker.get_catalog_completion()
+        
+        self.top_catalog_frame = tk.Frame(parent, bg="#2C3E50")
+        self.top_catalog_frame.pack(side=tk.LEFT, padx=15)
+        
+        icon_label = tk.Label(
+            self.top_catalog_frame,
+            text="📖",
+            font=("Arial", 20),
+            bg="#2C3E50"
+        )
+        icon_label.pack(side=tk.LEFT, padx=(0, 8))
+        
+        text_frame = tk.Frame(self.top_catalog_frame, bg="#2C3E50")
+        text_frame.pack(side=tk.LEFT)
+        
+        title_label = tk.Label(
+            text_frame,
+            text="图鉴",
+            font=("Arial", 10),
+            bg="#2C3E50",
+            fg="#BDC3C7"
+        )
+        title_label.pack(anchor=tk.W)
+        
+        self.top_catalog_value = tk.Label(
+            text_frame,
+            text=f"{catalog_info['percentage']:.1f}%",
+            font=("Arial", 14, "bold"),
+            bg="#2C3E50",
+            fg="#9B59B6"
+        )
+        self.top_catalog_value.pack(anchor=tk.W)
+        
+        self.top_catalog_detail = tk.Label(
+            text_frame,
+            text=f"({catalog_info['unlocked_count']}/{catalog_info['total_count']})",
+            font=("Arial", 9),
+            bg="#2C3E50",
+            fg="#95A5A6"
+        )
+        self.top_catalog_detail.pack(anchor=tk.W)
+    
+    def _create_top_title_section(self, parent):
+        title_frame = tk.Frame(parent, bg="#2C3E50")
+        title_frame.pack(side=tk.RIGHT, padx=20)
+        
+        title_label = tk.Label(
+            title_frame,
+            text="魔法商店合成大作战",
+            font=("Arial", 16, "bold"),
+            bg="#2C3E50",
+            fg="#ECF0F1"
+        )
+        title_label.pack()
+    
+    def _create_top_separator(self, parent):
+        separator = tk.Frame(parent, bg="#34495E", width=2, height=35)
+        separator.pack(side=tk.LEFT, padx=10)
     
     def _create_menu(self):
         menubar = tk.Menu(self.root)
@@ -192,8 +365,9 @@ class MainWindow:
             slots_count=5,
             slot_size=60,
             item_manager=self.item_manager,
-            on_synthesis_click=self._on_synthesize_click,
-            on_clear_click=self._on_clear_synthesis_slots
+            on_synthesize_click=self._on_synthesize_click,
+            on_clear_click=self._on_clear_synthesis_slots,
+            on_preview_click=self._on_preview_synthesis
         )
         self.synthesis_panel.get_widget().pack(fill=tk.X)
         
@@ -256,7 +430,12 @@ class MainWindow:
                     seconds = total_seconds % 60
                     time_text = f"{minutes:02d}:{seconds:02d}"
                     
-                    self.root.after(0, lambda t=time_text: self.status_bar.update_recovery_time(t))
+                    def update_recovery(t=time_text):
+                        self.status_bar.update_recovery_time(t)
+                        if hasattr(self, 'top_stamina_recovery') and self.top_stamina_recovery:
+                            self.top_stamina_recovery.config(text=f"({t})")
+                    
+                    self.root.after(0, update_recovery)
         except Exception:
             pass
     
@@ -267,10 +446,14 @@ class MainWindow:
         
         self.item_grid.update_grid(self.game_board.get_grid())
         
-        self.status_bar.update_stamina(user_data.stamina, user_data.max_stamina)
-        self.status_bar.update_gold(user_data.gold)
+        self._update_top_stamina_display(user_data.stamina, user_data.max_stamina)
+        self._update_top_gold_display(user_data.gold)
         
         catalog_info = self.recipe_unlocker.get_catalog_completion()
+        self._update_top_catalog_display(catalog_info)
+        
+        self.status_bar.update_stamina(user_data.stamina, user_data.max_stamina)
+        self.status_bar.update_gold(user_data.gold)
         self.status_bar.update_catalog(
             percentage=catalog_info["percentage"],
             unlocked=catalog_info["unlocked_count"],
@@ -283,6 +466,31 @@ class MainWindow:
         shop_items = self.shop_system.get_shop_items()
         shop_items_dict = [item.to_dict() for item in shop_items]
         self.shop_panel.update_shop_items(shop_items_dict)
+    
+    def _update_top_stamina_display(self, current: int, max_stamina: int):
+        if not hasattr(self, 'top_stamina_value') or not self.top_stamina_value:
+            return
+        
+        self.top_stamina_value.config(text=f"{current}/{max_stamina}")
+        
+        percentage = current / max_stamina
+        bar_color = "#2ECC71" if percentage >= 0.6 else "#F39C12" if percentage >= 0.3 else "#E74C3C"
+        
+        bar_width = 120 * percentage
+        self.top_stamina_bar.config(width=bar_width, bg=bar_color)
+        self.top_stamina_value.config(fg=bar_color)
+    
+    def _update_top_gold_display(self, gold: int):
+        if hasattr(self, 'top_gold_value') and self.top_gold_value:
+            self.top_gold_value.config(text=f"{gold}")
+    
+    def _update_top_catalog_display(self, catalog_info: Dict):
+        if hasattr(self, 'top_catalog_value') and self.top_catalog_value:
+            self.top_catalog_value.config(text=f"{catalog_info['percentage']:.1f}%")
+        if hasattr(self, 'top_catalog_detail') and self.top_catalog_detail:
+            self.top_catalog_detail.config(
+                text=f"({catalog_info['unlocked_count']}/{catalog_info['total_count']})"
+            )
     
     def _on_grid_cell_click(self, row: int, col: int, item_id: Optional[str]):
         if item_id is None:
@@ -365,6 +573,48 @@ class MainWindow:
         self.game_board.clear_synthesis_slots()
         self._refresh_all_ui()
     
+    def _on_preview_synthesis(self):
+        synthesis_slots_data = self.synthesis_panel.get_slots_data()
+        filled_slots = [item_id for item_id in synthesis_slots_data if item_id]
+        
+        if not filled_slots:
+            messagebox.showinfo("预览合成结果", "合成槽为空，请先放入材料！")
+            return
+        
+        for idx, item_id in enumerate(synthesis_slots_data):
+            if item_id:
+                self.game_board.set_synthesis_slot(idx, item_id)
+        
+        preview_result, message = self.game_board.preview_synthesis()
+        
+        if preview_result is None:
+            messagebox.showwarning("预览合成结果", f"无法合成：{message}")
+            return
+        
+        output_item_id = preview_result.output_item_id
+        item = self.item_manager.get_item(output_item_id) if self.item_manager else None
+        
+        item_name = output_item_id
+        item_icon = "?"
+        reward_gold = preview_result.reward_gold
+        
+        if item:
+            item_name = item.name
+            item_icon = item.icon
+        
+        preview_text = f"""
+合成预览结果：
+
+产出物品：{item_icon} {item_name}
+消耗材料：{len(filled_slots)} 个
+消耗体力：1 点
+获得金币：+{reward_gold} 金币
+
+点击"执行合成"按钮完成合成
+"""
+        
+        messagebox.showinfo("预览合成结果", preview_text.strip())
+    
     def _update_synthesis_preview(self):
         synthesis_slots_data = self.synthesis_panel.get_slots_data()
         for idx, item_id in enumerate(synthesis_slots_data):
@@ -421,12 +671,22 @@ class MainWindow:
     
     def _on_gold_changed(self, event: GameEvent):
         new_gold = event.data.get("new_gold", 0)
-        self.root.after(0, lambda: self.status_bar.update_gold(new_gold))
+        
+        def update_gold():
+            self.status_bar.update_gold(new_gold)
+            self._update_top_gold_display(new_gold)
+        
+        self.root.after(0, update_gold)
     
     def _on_stamina_changed(self, event: GameEvent):
         new_stamina = event.data.get("new_stamina", 0)
         max_stamina = event.data.get("max_stamina", 100)
-        self.root.after(0, lambda: self.status_bar.update_stamina(new_stamina, max_stamina))
+        
+        def update_stamina():
+            self.status_bar.update_stamina(new_stamina, max_stamina)
+            self._update_top_stamina_display(new_stamina, max_stamina)
+        
+        self.root.after(0, update_stamina)
     
     def _on_recipe_unlocked(self, event: GameEvent):
         recipe_id = event.data.get("recipe_id", "")

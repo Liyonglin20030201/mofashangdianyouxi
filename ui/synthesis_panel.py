@@ -17,16 +17,18 @@ class SynthesisPanelWidget:
                  slots_count: int = 5,
                  slot_size: int = 50,
                  item_manager=None,
-                 on_synthesis_click: Callable = None,
+                 on_synthesize_click: Callable = None,
                  on_clear_click: Callable = None,
+                 on_preview_click: Callable = None,
                  on_slot_drop: Callable = None,
                  on_slot_click: Callable = None):
         self.parent = parent
         self.slots_count = slots_count
         self.slot_size = slot_size
         self.item_manager = item_manager
-        self.on_synthesis_click = on_synthesis_click
+        self.on_synthesize_click = on_synthesize_click
         self.on_clear_click = on_clear_click
+        self.on_preview_click = on_preview_click
         self.on_slot_drop = on_slot_drop
         self.on_slot_click = on_slot_click
         
@@ -46,28 +48,59 @@ class SynthesisPanelWidget:
         )
         self.main_frame.pack(fill=tk.X, padx=10, pady=10)
         
-        slots_container = tk.Frame(self.main_frame)
-        slots_container.pack(fill=tk.X, pady=10)
+        hint_top_frame = tk.Frame(self.main_frame)
+        hint_top_frame.pack(fill=tk.X, pady=(0, 10))
         
-        self.slots_frame = tk.Frame(slots_container)
+        hint_top_label = tk.Label(
+            hint_top_frame,
+            text="📌 提示：点击物品网格中的物品放入合成槽，或拖拽物品到此区域进行合成",
+            font=("Arial", 10),
+            fg="#1565C0"
+        )
+        hint_top_label.pack()
+        
+        slots_container = tk.Frame(self.main_frame)
+        slots_container.pack(fill=tk.X, pady=5)
+        
+        slots_label_frame = tk.LabelFrame(
+            slots_container,
+            text="【 合成槽 - 拖拽物品到此格合成 】",
+            font=("Arial", 10, "bold"),
+            fg="#E65100",
+            padx=10,
+            pady=10
+        )
+        slots_label_frame.pack(side=tk.LEFT, padx=(0, 15))
+        
+        self.slots_frame = tk.Frame(slots_label_frame)
         self.slots_frame.pack()
         
         arrow_label = tk.Label(
             slots_container,
             text="➜",
-            font=("Arial", 24)
+            font=("Arial", 28)
         )
         arrow_label.pack(side=tk.LEFT, padx=10)
         
-        self.preview_frame = tk.Frame(
+        preview_label_frame = tk.LabelFrame(
             slots_container,
+            text="【 合成预览 】",
+            font=("Arial", 10, "bold"),
+            fg="#2E7D32",
+            padx=10,
+            pady=10
+        )
+        preview_label_frame.pack(side=tk.LEFT)
+        
+        self.preview_frame = tk.Frame(
+            preview_label_frame,
             width=self.slot_size + 20,
             height=self.slot_size + 20,
             relief=tk.GROOVE,
             borderwidth=2,
             bg="#FFF8DC"
         )
-        self.preview_frame.pack(side=tk.LEFT)
+        self.preview_frame.pack()
         self.preview_frame.pack_propagate(False)
         
         self.preview_icon = tk.Label(
@@ -80,45 +113,59 @@ class SynthesisPanelWidget:
         
         self.preview_name = tk.Label(
             self.preview_frame,
-            text="预览",
+            text="等待合成",
             font=("Arial", 8),
             bg="#FFF8DC"
         )
         self.preview_name.pack()
         
         buttons_frame = tk.Frame(self.main_frame)
-        buttons_frame.pack(fill=tk.X, pady=(10, 0))
+        buttons_frame.pack(fill=tk.X, pady=(15, 0))
         
         self.synthesize_button = tk.Button(
             buttons_frame,
-            text="✨ 合成",
+            text="✨ 执行合成",
             font=("Arial", 11, "bold"),
             bg="#4CAF50",
             fg="white",
-            padx=20,
-            pady=5,
+            padx=25,
+            pady=8,
             command=self._on_synthesize_click,
             state=tk.DISABLED
         )
         self.synthesize_button.pack(side=tk.LEFT, padx=(0, 10))
         
+        self.preview_button = tk.Button(
+            buttons_frame,
+            text="🔍 预览合成结果",
+            font=("Arial", 10),
+            bg="#2196F3",
+            fg="white",
+            padx=20,
+            pady=8,
+            command=self._on_preview_click
+        )
+        self.preview_button.pack(side=tk.LEFT, padx=(0, 10))
+        
         self.clear_button = tk.Button(
             buttons_frame,
-            text="清空",
+            text="🗑️ 清空合成槽",
             font=("Arial", 10),
-            padx=15,
-            pady=5,
+            bg="#F44336",
+            fg="white",
+            padx=20,
+            pady=8,
             command=self._on_clear_click
         )
         self.clear_button.pack(side=tk.LEFT)
         
         self.hint_label = tk.Label(
             buttons_frame,
-            text="拖拽物品到合成槽",
+            text="💡 提示：放入材料后可先预览，确认后再执行合成",
             font=("Arial", 9),
-            fg="#888888"
+            fg="#666666"
         )
-        self.hint_label.pack(side=tk.RIGHT)
+        self.hint_label.pack(side=tk.RIGHT, padx=10)
     
     def _initialize_slots(self):
         for i in range(self.slots_count):
@@ -160,12 +207,16 @@ class SynthesisPanelWidget:
         pass
     
     def _on_synthesize_click(self):
-        if self.on_synthesis_click:
-            self.on_synthesis_click()
+        if self.on_synthesize_click:
+            self.on_synthesize_click()
     
     def _on_clear_click(self):
         if self.on_clear_click:
             self.on_clear_click()
+    
+    def _on_preview_click(self):
+        if self.on_preview_click:
+            self.on_preview_click()
     
     def set_slot_item(self, index: int, item_id: Optional[str]):
         if index < 0 or index >= len(self.slots):

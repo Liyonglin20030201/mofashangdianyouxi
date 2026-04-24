@@ -49,8 +49,12 @@ class ShopPanelWidget:
         
         self.refresh_button = tk.Button(
             header_frame,
-            text="🔄 刷新",
-            font=("Arial", 10),
+            text="🔄 刷新商店",
+            font=("Arial", 10, "bold"),
+            bg="#FF9800",
+            fg="white",
+            padx=15,
+            pady=5,
             command=self._on_refresh_click
         )
         self.refresh_button.pack(side=tk.RIGHT)
